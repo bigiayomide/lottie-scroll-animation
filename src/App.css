@@ -1,0 +1,80 @@
+:root {
+  --bg: #0e1013;
+  --pinH: 100vh;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  min-height: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #f5f6f8;
+  overflow-x: hidden;
+}
+
+.scroll-container {
+  background: var(--bg);
+  width: 100%;
+  position: relative;
+  /* Height will be set dynamically in vh units */
+  min-height: 300vh; /* fallback while JS computes exact height */
+}
+
+.sticky-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  background: var(--bg);
+}
+
+/* ensure the fixed player passes through pointer events only to children if needed */
+.sticky-container > * {
+  pointer-events: auto;
+}
+
+.lottie-player {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--bg);
+}
+
+.below {
+  background: #fff;
+  color: #111;
+  padding: 120px 16px;
+}
+.below-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #f7fafc;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 6px 24px rgba(12, 15, 20, 0.08);
+}
+
+/* Accessibility: if user prefers reduced motion, don't pin/scrub */
+@media (prefers-reduced-motion: reduce) {
+  #stack-section {
+    height: auto;
+  }
+  .pin {
+    position: relative;
+    height: auto;
+  }
+}
